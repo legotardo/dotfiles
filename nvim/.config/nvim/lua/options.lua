@@ -24,8 +24,6 @@ vim.cmd("filetype on")
 vim.cmd("filetype plugin on")
 vim.cmd("filetype indent on")
 
-vim.api.nvim_set_option("clipboard", "unnamedplus")
-
 vim.opt.clipboard = "unnamedplus"
 
 if vim.env.SSH_TTY then
