@@ -6,7 +6,9 @@ export ZSH="$HOME/.oh-my-zsh"
 ZSH_THEME="robbyrussell"
 plugins=(git zsh-autosuggestions zsh-syntax-highlighting)
 
-source $ZSH/oh-my-zsh.sh
+if [[ -r "${ZSH:-$HOME/.oh-my-zsh}/oh-my-zsh.sh" ]]; then
+  source "${ZSH:-$HOME/.oh-my-zsh}/oh-my-zsh.sh"
+fi
 autoload -U add-zsh-hook
 
 export PATH="$HOME/.local/bin:$PATH"
