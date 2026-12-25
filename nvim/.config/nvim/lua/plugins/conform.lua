@@ -9,6 +9,8 @@ return {
 				javascript = { "prettier" },
 				typescript = { "prettier" },
 				vue = { "prettier" },
+				lua = { "stylua" },
+				nix = { "alejandra" },
 			},
 
 			format_on_save = {

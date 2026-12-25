@@ -6,6 +6,8 @@ local servers = {
 	tailwindcss = {},
 	clangd = {},
 	zls = {},
+	lua_ls = {},
+	nil_ls = {},
 
 	tsserver = {},
 
@@ -21,3 +23,5 @@ for lsp, config in pairs(servers) do
 
 	vim.lsp.config(lsp, setup_config)
 end
+
+vim.lsp.enable("nil_ls")
