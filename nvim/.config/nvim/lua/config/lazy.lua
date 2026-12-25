@@ -1,4 +1,3 @@
--- Bootstrap lazy.nvim
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
 
 if not (vim.uv or vim.loop).fs_stat(lazypath) then
@@ -20,9 +19,18 @@ vim.opt.rtp:prepend(lazypath)
 vim.g.mapleader = " "
 vim.g.maplocalleader = "\\"
 
--- Setup lazy.nvim
+local lockfile = vim.fn.stdpath("config") .. "/lazy-lock.json"
+
+if vim.fn.filewritable(lockfile) == 0 and vim.uv.fs_stat(lockfile) then
+  local source = lockfile
+  lockfile = vim.fn.stdpath("state") .. "/lazy-lock.json"
+  vim.fn.mkdir(vim.fn.stdpath("state"), "p")
+  vim.fn.writefile(vim.fn.readfile(source), lockfile)
+end
+
 require("lazy").setup({
-  import = "plugins",
+  spec = { { import = "plugins" } },
+  lockfile = lockfile,
   install = { colorscheme = { "habamax" } },
   checker = { enabled = true },
 })
