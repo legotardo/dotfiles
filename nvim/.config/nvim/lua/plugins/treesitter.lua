@@ -7,6 +7,7 @@ return {
 		require("nvim-treesitter").install({
 			"bash",
 			"c",
+			"cpp",
 			"css",
 			"html",
 			"javascript",
